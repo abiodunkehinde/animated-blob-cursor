@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Blob Cursor</title>
+  <style>
+    body { background: #1e1e2e; height: 100vh; margin: 0; overflow: hidden; cursor: none; }
+    .blob { position: absolute; width: 40px; height: 40px; background: #0ff; border-radius: 50%; filter: blur(20px); pointer-events: none; animation: blob 2s infinite; }
+    @keyframes blob { 0%,100% { transform: scale(1); } 50% { transform: scale(1.5); } }
+  </style>
+</head>
+<body>
+  <div class="blob"></div>
+  <script>
+    const blob = document.querySelector('.blob');
+    document.addEventListener('mousemove', e => {
+      blob.style.left = e.clientX - 20 + 'px';
+      blob.style.top = e.clientY - 20 + 'px';
+    });
+  </script>
+</body>
+</html>
